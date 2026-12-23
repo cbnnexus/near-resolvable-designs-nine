@@ -6,13 +6,15 @@ from pathlib import Path
 import build
 import build_136
 import build_793
+import build568
+import build649
 import jordan82
 import mixed
 from check import check, controls, require
 
 HERE = Path(__file__).resolve().parent
-ORDERS = (82, 136, 145, 217, 235, 298, 325, 451, 460, 469, 559, 766, 775,
-          784, 793, 847, 856, 865, 892, 955, 973)
+ORDERS = (82, 136, 145, 217, 235, 298, 325, 451, 460, 469, 559, 568, 649,
+          766, 775, 784, 793, 847, 856, 865, 892, 955, 973)
 
 
 def load(name):
@@ -30,6 +32,10 @@ def construct(v):
         return build_136.build_136(load('starter136.json'))
     if v == 793:
         return build_793.build_793(load('sol_793_frame.json')['base_blocks'])
+    if v == 568:
+        return build568.develop(load('sol568.json'))
+    if v == 649:
+        return build649.develop(load('sol649.json'))
     recipe = load('recipe.json')
     frames = recipe['settled'] + recipe['morales_frames']
     f, = [frame for frame in frames if frame['v'] == v]

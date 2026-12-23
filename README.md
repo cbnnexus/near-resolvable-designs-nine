@@ -1,12 +1,13 @@
 # Groups of nine with one player resting
 
-These certificates give **simple near-resolvable 2-(v, 9, 8) designs for 21 orders** in [Abel's Table 3, page 38](https://ajc.maths.uq.edu.au/pdf/67/ajc_v67_p025.pdf#page=14). Each schedule has v rounds. In every round one player rests and the other players split into groups of nine. Each player rests once, every pair shares a group exactly eight times, and no group occurs twice.
+These certificates give **simple near-resolvable 2-(v, 9, 8) designs for 23 orders** in [Abel's Table 3, page 38](https://ajc.maths.uq.edu.au/pdf/67/ajc_v67_p025.pdf#page=14). Each schedule has v rounds. In every round one player rests and the other players split into groups of nine. Each player rests once, every pair shares a group exactly eight times, and no group occurs twice.
 
 | Construction | Orders v | Data |
 |---|---|---|
 | Translation with one fixed point | 82, 136 | [82](sol_82_jordan.json), [136](starter136.json) |
 | Two block orbit lengths | 217, 325 | [Mixed starters](mixed.json) |
 | Frames with holes of size 9, 18, 27 or 36 | 145, 235, 298, 451, 460, 469, 559, 775, 784, 847, 955, 973 | [Frames and fillings](recipe.json) |
+| Frames with extra transversal graph blocks | 568, 649 | [568](sol568.json) ([notes](FRAME568.md)), [649](sol649.json) ([notes](FRAME649.md)) |
 | Frames with holes of size 45 or 54 | 766, 856, 865 | [Frames](recipe.json), [Morales fillings](morales.json) |
 | Frame with holes of size 72 | 793 | [Frame](sol_793_frame.json) |
 | Inflated frame with holes of size 81 | 892 | [Construction](jordan82.py) using the 82-point schedule |
@@ -20,9 +21,9 @@ python verify.py
 python verify.py 82 145 217 --export out
 ```
 
-The first checks every schedule. The second writes three examples to `out/82.json`, `out/145.json` and `out/217.json`. Omit the orders to export all 21. The JSON arrays are nested as rounds, groups, then player numbers from 0 to v−1. Determine the resting player by the missing number in each round.
+The first checks every schedule. The second writes three examples to `out/82.json`, `out/145.json` and `out/217.json`. Omit the orders to export all 23. The JSON arrays are nested as rounds, groups, then player numbers from 0 to v−1. Determine the resting player by the missing number in each round.
 
-[check.py](check.py) has no construction dependencies. Its `check(v, rounds)` function rejects malformed rounds, noninteger or out-of-range labels, repeated players, incorrect byes and repeated groups. For each group it increments the 36 entries corresponding to its unordered pairs, then tests every entry of the triangular count array for equality to eight. It also runs 11 corruption tests per order through `controls`, including a swap across two groups that keeps all byes unchanged. A complete run checks **11,883 rounds, 951,358 groups and 4,281,111 pairs** summed across the designs.
+[check.py](check.py) has no construction dependencies. Its `check(v, rounds)` function rejects malformed rounds, noninteger or out-of-range labels, repeated players, incorrect byes and repeated groups. For each group it increments the 36 entries corresponding to its unordered pairs, then tests every entry of the triangular count array for equality to eight. It also runs 11 corruption tests per order through `controls`, including a swap across two groups that keeps all byes unchanged. A complete run checks **13,100 rounds, 1,033,870 groups and 4,652,415 pairs** summed across the designs.
 
 ## How the constructions work
 
@@ -39,6 +40,10 @@ Write v = hq + 1. Use the group H × GF(q), with H a product of cyclic groups of
 3. On each fiber together with the common extra point hq, place the indicated design of size h+1. In the partial round indexed by (a,y), insert the local round omitting a. Combine the local rounds omitting the extra point into one last round. This supplies the within-fiber pairs and the pairs involving the extra point, with one bye per point. The separate full check also establishes simplicity.
 
 The filling of size 10 uses all nine-element subsets. For sizes 19, 37 and 73 use multiplicative cosets of the subgroup of order nine and translate additively (Abel, Lemma 2.1). Sizes 28, 46 and 55 use cyclic translation on h finite points with one fixed point, followed by the residue classes modulo h/9. The latter two starters come from Morales, with the finite entries already scaled by 7 modulo 45 and 5 modulo 54, respectively.
+
+### Frames with an extra fiber and transversal graph blocks (568 and 649)
+
+For **568** (type 27^19 54^1, see [FRAME568.md](FRAME568.md)) and **649** (type 36^17 36^1, see [FRAME649.md](FRAME649.md)), take a finite group `G = K × F3² × Zq` with 19 or 17 fibers of size `9|K|` and adjoin an extra fiber `I` of size `m` (`m = 54` for 568, `m = 36` for 649). A partial class `P` partitions the elements with `y ≠ 0` into `m` octads (each extended by a distinct point of `I`) and the remaining nonads, while `m/9` transversal graph blocks `C` over `F3²` have an aggregate difference multiset invariant under a larger multiplier automorphism. Together `P ∪ C` covers every ordered difference with `y ≠ 0` exactly eight times and `y = 0` zero times. Translating `P` by all of `G` produces the partial rounds missing finite fibers, and translating each graph by `K × Zq` at each shift in `F3²` produces the `m` partial rounds missing `I`. Filling every fiber together with one shared point using verified designs of sizes 28 and 55 (for 568) or 37 (for 649) completes the schedule.
 
 ## Scope and sources
 
